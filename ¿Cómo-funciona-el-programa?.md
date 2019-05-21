@@ -1,3 +1,9 @@
+- Función main
+
+`void main()`
+
+La función principal realmente se reduce a un código muy sencillo que simplemente declara las variables y vectores a usar, junto con los ficheros a abrir, y se reduce a una serie de switch-case que llevan a una función u a otra.
+
 -  Registro de nuevo usuario 
 
 `
@@ -299,14 +305,12 @@ printf("Para realizar compras debe iniciar sesion\n");
 }
 
 ```
+- Comprando
+
 `void comprando();`
 
 La función comprando cumple con la finalidad de realizar las compras si el usuario así lo desea. La función te pide si deseas comprar o salir, y si eliges la primera, te pide que introduzcas el código del objeto deseado. En caso de que el código coincida con el de algún objeto, te pide las unidades a comprar, notificando si no hay suficientes en stock, y ofreciendo comprar el máximo posible. En caso de que se decida comprar, o que simplemente, haya suficientes unidades, se reescribirá el fichero lista_de_productos_1, para dejar todo igual menos el numero de unidades del objeto comprado. Una vez hecho esto, se vuelve con un bucle a la opción inicial de comprar, esta vez algo más o salir. Esta función es importantísima ya que es la que define a una tienda, la compra, por lo que nuestro programa requería de ella sí o sí.
 
 El código de la función es muy largo, por lo que se recomienda leer el código dentro de contexto en el programa y apoyarse en los comentarios para su comprensión,
 
-- Función main
 
-`void main()`
-
-La función principal realmente se reduce a un código muy sencillo que simplemente declara las variables y vectores a usar, junto con los ficheros a abrir, y se reduce a una serie de switch-case que llevan a una función u a otra.
