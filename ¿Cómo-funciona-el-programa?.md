@@ -1,4 +1,4 @@
-                                   Función main
+                                          Función main
 
 `void main()`
 
@@ -252,7 +252,7 @@ fclose(tf); // Cerramos fichero
 
 ```
 
-                                     CATÁLOGO
+                                         CATÁLOGO
 - Opción catálogo completo
 
 ` void catalogo_completo(int flag) `
@@ -332,7 +332,7 @@ utilizamos la funcion stcmp que compara las cadenas de caracteres del estado del
 Esta función muestra las distintas categoría en la que hemos clasificado los productos, le pide al usuario que introduzca la letra del tipo de productos que desea ver y a continuación pasamos a llamar a la función `void evalua(int flag,int j) ` para que nos muestre la lista de productos de la categoría que el usuario desea ver.A continuación el argumento de entrada flag o bandera nos indica si el usuario ha iniciado sesión para poder recién dar la opción de realizar una compra.
 
 
-                                               REALIZAR UNA COMPRA
+                                      REALIZAR UNA COMPRA
 - Comprando
 
 `void comprando();`
