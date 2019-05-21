@@ -1,4 +1,4 @@
--  Inicio de sesión y registro de usuario 
+-  Registro de nuevo usuario 
 
 `
 void registro()
@@ -119,3 +119,5 @@ fprintf(pf,"%s;%s;%s;%s\n"
           ,persona1.nombre,persona1.apellidos,persona1.nickname,persona1.password);
 ```
 Con esto abríamos terminado la creación de la nueva cuenta.
+
+-Inicio de sesión
