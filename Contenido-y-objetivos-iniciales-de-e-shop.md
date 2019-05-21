@@ -1,5 +1,9 @@
 ![](https://github.com/aigora/twE105-e-shop/blob/master/logo_e-shop.PNG)
 
+## Contenido del trabajo
+
+El código es un simulador de una tienda online, el cual permite realizar compras de objetos clasificados por diferentes categorías y precios a usuarios que se registren e inicien sesión. Además, el programa ofrece la posibilidad de revisar el historial de compras de cada usuario.
+
 ## Objetivos el trabajo
 
 - Permitir al usuario registrarse con nombres, apellidos, un nickname y una password para comprar productos.
