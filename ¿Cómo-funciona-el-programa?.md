@@ -1,11 +1,11 @@
-                                                   Función main
+                                   Función main
 
 `void main()`
 
 La función principal realmente se reduce a un código muy sencillo que simplemente declara las variables y vectores a usar, junto con los ficheros a abrir, y se reduce a una serie de switch-case que llevan a una función u a otra.
 
 
-                                            Registro de nuevo usuario 
+                                    Registro de nuevo usuario 
 
 `
 void registro()
@@ -128,7 +128,7 @@ fprintf(pf,"%s;%s;%s;%s\n"
 Con esto abríamos terminado la creación de la nueva cuenta.
 
 
-                                                  Inicio de sesión
+                                    Inicio de sesión
 
 ```
 void login (char *p,int *q)
@@ -252,7 +252,7 @@ fclose(tf); // Cerramos fichero
 
 ```
 
-                                                       CATÁLOGO
+                                     CATÁLOGO
 - Opción catálogo completo
 
 ` void catalogo_completo(int flag) `
