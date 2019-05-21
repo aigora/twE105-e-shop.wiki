@@ -418,7 +418,7 @@ Imprimimos la información contenida en el vector de estructuras lista[100] y en
                                      FICHEROS
 - Explicación más detallada de algunos de los ficheros
 
-- El fichero lista_productos almacena la siguiente información de los productos:
+- lista_productos almacena la siguiente información de los productos:
 
  “(tipo);(nombre);(descripciones);(estado);(código) \n ”
 
@@ -438,7 +438,7 @@ Imprimimos la información contenida en el vector de estructuras lista[100] y en
 Ejemplo: C;Condensador ceramico;Capacidad: 1.5 nF;Voltaje:100 V;0;0;oferta;C1
 
 
-- El fichero lista_productos1 almacena la siguiente información de los productos:
+-  lista_productos1 almacena la siguiente información de los productos:
 
 “(precio);(unidades)”
 
@@ -450,7 +450,7 @@ Ejemplo: 1.230000;17
  
 Nota : Los datos de los productos los guardamos en distintos ficheros y no en uno solo ya que a la hora de leer el fichero con fscanf c++ no nos permitía leer cadena de caracteres y números a la vez, con lo cual ante este problema tuvimos que separar la información en dos ficheros distintos.
 
-- El fichero lista_de_tipos almacena :
+-  lista_de_tipos almacena :
 
 “(letra);(tipo);(número deproductos de cada tipo)”
 
@@ -465,7 +465,7 @@ Nota : Los datos de los productos los guardamos en distintos ficheros y no en un
 
 Ejemplo: C;Condensadores;3
 
-- El fichero lista_provisional1 almacena :
+-  lista_provisional1 almacena :
 
 “(nick);(número de productos);(fecha);(código);(unidades)”
 
@@ -481,7 +481,7 @@ Ejemplo: C;Condensadores;3
 
 Ejemplo: magui;2;20/5/2018;C2;12
 
-- El fichero numero_tarjeta almacena :
+-  numero_tarjeta almacena :
 
 “(nick);(número de tarjeta);(Pin)”
 
@@ -493,7 +493,7 @@ Ejemplo: magui;2;20/5/2018;C2;12
 
 Ejemplo: magui;56748398;8862
 
-- El fichero historial_compras almacena :
+-  historial_compras almacena :
 
 “(nick);(número de compra);(número de productos);(fecha);(código);(unidades)”
 
