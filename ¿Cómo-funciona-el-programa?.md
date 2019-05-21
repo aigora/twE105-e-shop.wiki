@@ -329,10 +329,11 @@ La función comprando cumple con la finalidad de realizar las compras si el usua
 
 El código de la función es muy largo, por lo que se recomienda leer el código dentro de contexto en el programa y apoyarse en los comentarios para su comprensión,
 
--Mostrar carrito
+- Mostrar carrito
 
 `void mostrar_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i) ` 
 para que imprima los productos del su carrito. Esta función recibe como argumentos de entrada un vector de estructuras llamado CODIGOS que contiene los códigos de los productos de la lista y un vector llamado unidades que contiene las unidades de los productos. Para poder imprimir los productos del carrito nos valemos del siguiente trozo de código
+
                ```
               do
                {
@@ -343,8 +344,10 @@ para que imprima los productos del su carrito. Esta función recibe como argumen
              printf("%i\t\t\t\t\t",unidades[j]);
              printf("%f\n",productos[g].precio*unidades[j]);
               ```
+
 Este trozo compara los código del carrito almacenada en el vector CÓDIGOS con los códigos de toda la lista de productos del catálogo(almacenada en productos[g].codigo). En el momento en el que haya una coincidencia salimos del bucle y acontinuación imprimimos el nombre del producto, las unidades, y el precio 
 Esta función llama a su vez a:
+
 la función `void opciones_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i,char nick_usuario[],int dimension3)`  que imprime en pantalla y ejecuta las opciones de 
 Modificar la compra:
 Cambiar unidades (Permite modificar el número de unidades de los productos de tu carrito)
