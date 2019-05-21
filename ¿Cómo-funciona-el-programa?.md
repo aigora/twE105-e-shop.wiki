@@ -122,6 +122,7 @@ Con esto abríamos terminado la creación de la nueva cuenta.
 
 - Inicio de sesión
 
+- Funciones de lectura de ficheros
 
 `void leer_catalogo(producto productos[],int dimension);`
 `void leer_clase(clasificacion clasificaciones[],int dimension1);`
@@ -203,6 +204,8 @@ fclose(tf); // Cerramos fichero
 }
 
 ```
+- Filtro de precios
+
 ` void filtro_precio(int flag); `
 
 La función filtro_precio, como dice su nombre, es una función que filtra el catálogo mostrado en pantalla, sólo mostrando los productos que se encuentren en el rango de precio introducido por el usuario. Esta función simplemente compara el apartado de precio de los vectores de estructuras para ver si éste pertenece al intervalo introducido, y si es el caso, lo imprime por pantalla. La función recibe un flag para ver si el usuario está registrado, ya que es necesario para comprar. Además, esta función finaliza si se cumple el flag activando la función comprando. Elegimos realizar esta función ya que añade un nivel de realismo a la tienda, ya que es una opción muy cómoda para una búsqueda en un rango específico.
@@ -263,6 +266,8 @@ printf("Para realizar compras debe iniciar sesion\n");
 La función comprando cumple con la finalidad de realizar las compras si el usuario así lo desea. La función te pide si deseas comprar o salir, y si eliges la primera, te pide que introduzcas el código del objeto deseado. En caso de que el código coincida con el de algún objeto, te pide las unidades a comprar, notificando si no hay suficientes en stock, y ofreciendo comprar el máximo posible. En caso de que se decida comprar, o que simplemente, haya suficientes unidades, se reescribirá el fichero lista_de_productos_1, para dejar todo igual menos el numero de unidades del objeto comprado. Una vez hecho esto, se vuelve con un bucle a la opción inicial de comprar, esta vez algo más o salir. Esta función es importantísima ya que es la que define a una tienda, la compra, por lo que nuestro programa requería de ella sí o sí.
 
 El código de la función es muy largo, por lo que se recomienda leer el código dentro de contexto en el programa y apoyarse en los comentarios para su comprensión,
+
+- Función main
 
 `void main()`
 
