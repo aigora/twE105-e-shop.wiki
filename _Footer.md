@@ -48,20 +48,20 @@ Para comprobar si el nickname ya existe se emplea un vector de estructuras que a
 ```
 While ( fscanf(pf,"%[^;];%[^;];%[^;];%[^\n]\n", registrados[n].nombre, registrados[n].apellidos, registrados[n].nickname, registrados[n].password )!=EOF&&flag!=0)
 {
-		flag=strcmp(registrados[n].nickname,persona1.nickname);
-		n++;
-	}
-	if (flag==0) 
-	{
-		printf("\n\tUsuario ya registrado\n");
-		system ("pause");
-		system ("cls");
-	}
-	else
-	{
-	//Password
-	printf("\n\tPassword: ")
-	scanf(" %s[16]",persona1.password);	
+	flag=strcmp(registrados[n].nickname,persona1.nickname);
+	n++;
+}
+if (flag==0) {
+	printf("\n\tUsuario ya registrado\n");
+	system ("pause");
+	system ("cls");
+}
+else
+{
+        //Password
+        printf("\n\tPassword: ")
+        scanf(" %s[16]",persona1.password);
+...	
 ```
 Como vemos, el programa recoge los datos de los usuarios almacenados en el fichero y los almacena como datos componentes de estructuras en un vector de estructuras, posteriormente compara el dato del nickname de cada una con el introducido por el usuario, en caso de que haya una repetición flag tomará el valor de 0, y se repetirá el bucle, si por el contrario el nickname está disponible continuará el registro pidiendo al usuario la contraseña.
 Una vez hecho lo anterior solo queda comprobar si el usuario es mayor de edad, para ello se ha definido la estructura siguiente:
