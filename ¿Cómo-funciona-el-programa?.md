@@ -1,10 +1,11 @@
-- Función main
+                                                   Función main
 
 `void main()`
 
 La función principal realmente se reduce a un código muy sencillo que simplemente declara las variables y vectores a usar, junto con los ficheros a abrir, y se reduce a una serie de switch-case que llevan a una función u a otra.
 
--  Registro de nuevo usuario 
+
+                                            Registro de nuevo usuario 
 
 `
 void registro()
@@ -126,7 +127,9 @@ fprintf(pf,"%s;%s;%s;%s\n"
 ```
 Con esto abríamos terminado la creación de la nueva cuenta.
 
-- Inicio de sesión
+
+                                                  Inicio de sesión
+
 ```
 void login (char *p,int *q)
 ```
@@ -249,7 +252,7 @@ fclose(tf); // Cerramos fichero
 
 ```
 
-
+                                                       CATÁLOGO
 - Opción catálogo completo
 
 ` void catalogo_completo(int flag) `
@@ -329,7 +332,7 @@ utilizamos la funcion stcmp que compara las cadenas de caracteres del estado del
 Esta función muestra las distintas categoría en la que hemos clasificado los productos, le pide al usuario que introduzca la letra del tipo de productos que desea ver y a continuación pasamos a llamar a la función `void evalua(int flag,int j) ` para que nos muestre la lista de productos de la categoría que el usuario desea ver.A continuación el argumento de entrada flag o bandera nos indica si el usuario ha iniciado sesión para poder recién dar la opción de realizar una compra.
 
 
-
+                                               REALIZAR UNA COMPRA
 - Comprando
 
 `void comprando();`
@@ -368,7 +371,8 @@ Guardar Lista provisional  (Para guardar la información de tu lista de producto
                                                Inicies sesión)
 Volver a Menú Principal…
 
-- HISTORIAL
+                                              HISTORIAL DEL USUARIO
+
 - Opción de ver el historial completo
 
 `void historial_completo(char nick_usuario[],int dim)`
