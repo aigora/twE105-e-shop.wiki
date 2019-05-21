@@ -121,3 +121,149 @@ fprintf(pf,"%s;%s;%s;%s\n"
 Con esto abríamos terminado la creación de la nueva cuenta.
 
 - Inicio de sesión
+
+
+`void leer_catalogo(producto productos[],int dimension);`
+`void leer_clase(clasificacion clasificaciones[],int dimension1);`
+
+Ambas funciones leer_catalogo y leer_clase, simplemente abren ficheros, y los leen utilizando un bucle, para guardarlos en vectores de estructuras, y como tal requieren los vectores y sus dimensiones para poder realizar su cometido. 
+Elegimos realizar estas funciones para evitar repetir código al principio de cada función en la que se requiere de los ficheros que se leen.
+
+En leer_catálogo, se leen los ficheros lista_de_productos, que contiene información por lo general más banal sobre el catálogo de productos, como nombre, y especificaciones; y lista_de_productos_1, que contiene el precio y numero disponible de cada objeto.
+
+En leer_clase, se lee el fichero lista_de_tipos, que clasifica los objetos del catálogo, por diferentes categorías especificadas en el fichero.
+
+```
+void leer_catalogo(producto productos[],int dimension){
+	
+int i=0;
+int n, h;//auxiliar para lectura de ficheros
+	
+FILE *pf;
+//Abrimos un fichero, en modo lectura en el que se almacenaran los datos de los usuarios
+pf=fopen("lista_de_productos_1.txt","r");
+//Comprobamos si hay error al abrir el fichero
+if(pf==NULL) printf("Error al abrir el fichero lista_de_productos_1.");
+	
+FILE *df;
+//Abrimos un fichero, en modo lectura en el que se almacenaran los datos de los usuarios
+df=fopen("lista_de_productos.txt","r");
+//Comprobamos si hay error al abrir el fichero
+if(df==NULL) printf("Error al abrir el fichero lista_de_productos.");
+	
+	
+for(i=0;i<N;i++)
+{
+			
+n=fscanf(df,"%[^;];%[^;];%[^;];%[^;];%[^;];%[^;];%[^;];%[^\n]\n",
+productos[i].tipo,
+productos[i].nombre,
+productos[i].Especificaciones[0].Descripcion,
+productos[i].Especificaciones[1].Descripcion,
+productos[i].Especificaciones[2].Descripcion,
+productos[i].Especificaciones[3].Descripcion,
+productos[i].estado,
+productos[i].codigo);//Leemos todos los productos
+  			
+h=fscanf(pf,"%f;%i\n",
+&productos[i].precio,
+&productos[i].unidades);//leemos los precios, y el número de unidades
+  				
+}
+  		
+fclose(pf); // Cerramos fichero
+fclose(df); // Cerramos fichero
+}
+			
+```
+```
+
+void leer_clase(clasificacion clasificaciones[],int dimension1){
+int i=0;
+int n;//auxiliar para lectura de ficheros
+	
+FILE *tf;
+//Abrimos un fichero, en modo lectura en el que se almacenaran los datos de los usuarios
+tf=fopen("lista_de_tipos.txt","r");
+//Comprobamos si hay error al abrir el fichero
+if(tf==NULL) printf("Error al abrir el fichero lista_de_productos.");
+	
+	
+for(i=0;i<M;i++)
+{//Leemos la información y la guardamos en un vector de estructuras
+		
+n=fscanf(tf,"%[^;];%[^;];%i\n",
+clasificaciones[i].letra,
+clasificaciones[i].TIPO,
+&clasificaciones[i].NTIPO);
+		
+}
+  		
+fclose(tf); // Cerramos fichero	
+}
+
+```
+` void filtro_precio(int flag); `
+
+La función filtro_precio, como dice su nombre, es una función que filtra el catálogo mostrado en pantalla, sólo mostrando los productos que se encuentren en el rango de precio introducido por el usuario. Esta función simplemente compara el apartado de precio de los vectores de estructuras para ver si éste pertenece al intervalo introducido, y si es el caso, lo imprime por pantalla. La función recibe un flag para ver si el usuario está registrado, ya que es necesario para comprar. Además, esta función finaliza si se cumple el flag activando la función comprando. Elegimos realizar esta función ya que añade un nivel de realismo a la tienda, ya que es una opción muy cómoda para una búsqueda en un rango específico.
+
+```
+void filtro_precio(int flag){//Función que filtra el catálogo de manera que solo muestre los objetos que pertenezcan a un intervalo de precios a elegir por el usuario.
+float a, b;//Límites de precios a filtrar
+int i, flag1=0;//auxiliares
+producto productos[N];
+
+leer_catalogo(productos,N);//Leemos el catalogo y guardamos los datos en un vectores de estructuras
+
+printf("Precios\n");
+	
+do
+{
+		
+printf("Indique los dos extremos del intervalo de precio\n\n");
+scanf(" %f %f", &a, &b);		
+				
+for(i=0;i<N;i++)
+{
+		
+if(productos[i].precio<=b && productos[i].precio>=a) //Comprueba si los precios de cada objeto está dentro del intervalo elegido
+{//si se cumple, se imprime el objeto, junto con todas sus especificaciones
+				
+printf("%s\n\tEspecificaciones:\n\t\t%s\n\t\t%s\n\t\t%s\n\tCodigo: %s\n",
+productos[i].nombre,
+productos[i].Especificaciones[0].Descripcion,
+productos[i].Especificaciones[1].Descripcion,
+productos[i].Especificaciones[2].Descripcion,
+productos[i].codigo);
+	       		
+printf("\tPrecio: %f\n\tUnidades: %i\n\n",
+productos[i].precio,
+productos[i].unidades);
+           		
+flag1=1;
+       		 	
+}	
+			
+}
+	
+if(flag1==0) printf("No hay ningún objeto en ese rango de precio, por favor intentelo de nuevo.\n\n");
+//en caso de que ningun objeto cumpla el intervalo de precio determinado, se solicita un nuevo intervalo
+	
+}
+while(flag1==0);
+if(flag==1)
+comprando();
+else
+printf("Para realizar compras debe iniciar sesion\n");
+}
+
+```
+`void comprando();`
+
+La función comprando cumple con la finalidad de realizar las compras si el usuario así lo desea. La función te pide si deseas comprar o salir, y si eliges la primera, te pide que introduzcas el código del objeto deseado. En caso de que el código coincida con el de algún objeto, te pide las unidades a comprar, notificando si no hay suficientes en stock, y ofreciendo comprar el máximo posible. En caso de que se decida comprar, o que simplemente, haya suficientes unidades, se reescribirá el fichero lista_de_productos_1, para dejar todo igual menos el numero de unidades del objeto comprado. Una vez hecho esto, se vuelve con un bucle a la opción inicial de comprar, esta vez algo más o salir. Esta función es importantísima ya que es la que define a una tienda, la compra, por lo que nuestro programa requería de ella sí o sí.
+
+El código de la función es muy largo, por lo que se recomienda leer el código dentro de contexto en el programa y apoyarse en los comentarios para su comprensión,
+
+`void main()`
+
+La función principal realmente se reduce a un código muy sencillo que simplemente declara las variables y vectores a usar, junto con los ficheros a abrir, y se reduce a una serie de switch-case que llevan a una función u a otra.
