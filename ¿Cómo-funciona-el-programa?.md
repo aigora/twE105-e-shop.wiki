@@ -381,14 +381,14 @@ Esta función muestra todo el historial de compras, tiene como argumento de entr
 Mediante esta línea de código `m=strcmp(nick_usuario,compras[i].usuario)`  buscamos los productos que son del usuario. Si ese es el caso utilizando un for(n=0;n<val;n++) imprimiré todos los productos de una misma compra secuencialmente, ya que val es el número de productos que hay en cada una de las compras
 
 
--Opción de ver el historial por fechas
+- Opción de ver el historial por fechas
 
 `void historial_fechas(char nick_usuario[],int dim)`
 
 Esta función da al usuario la opción de ver la compra que hizo según la fecha que el usuario introduzca por el teclado, tiene como argumento de entrada el nick del usuario para poder imprimir en pantalla solo las compras del usuario. Esta función llama a su vez a la funcion `void leer_historial(historial compras[],int d1,CODE CODIGOS[],int d2,int unidades[],int d3,int *p)` que lee los productos del fichero historial_compras.
 Mediante esta línea de código `m=strcmp(nick_usuario,compras[i].usuario)`  buscamos los productos que son del usuario. Si ese es el caso, comparo si dicha compra se realizo en la fecha que el usuario desea ve `strcmp(FECHA,compras[i].fecha)` . Si coinciden imprimo el producto, sino, paso a la siguiente línea del historial
 
--Opción de guardar una lista provisional de compras, acceder a ella en cualquier momento y modificarla
+- Opción de guardar una lista provisional de compras, acceder a ella en cualquier momento y modificarla
 
 `void ver_lista_provisional(char nick_usuario[],int dim)`
 
@@ -414,6 +414,91 @@ una vez ya leída, la lista deja de ser provisional y toda la información de la
 ```
 
 Imprimimos la información contenida en el vector de estructuras lista[100] y en los vectores CODIGOS1[100] y unidades1[100] en el mismo fichero lista_provisional1. Y así conseguimos que en el fichero ya no aparezca la lista del usuario que acabamos de leer,  porque luego al llamar a la función `void mostrar_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i) el usuario podrá modificar esta lista, anularla o pagarla. Con lo cual esta lista ya deja de ser provisional hasta que el usuario decida que vuelva a serlo, o podría decidir anularla y no habría problema con eso porque la información de esta la lista del usuario ya no está en el fichero lista_provisional, así que si la anulase ya no podría acceder a la información la próxima vez que inicie sesión, y esta información no estará almacenada en ningún fichero.
+
+                                     FICHEROS
+- Explicación más detallada de algunos de los ficheros
+
+El fichero lista_productos almacena la siguiente información de los productos:
+
+ “(tipo);(nombre);(descripciones);(estado);(código) \n ”
+
+-Tipo             (de producto es una letra representativa del productos.Ejemplo Para Consensadores C)
+-Nombre           (específico del producto, Ejm Pila de Litio)
+-Descripciones    (del producto dimensiones, capacidad, voltaje,etc.Dmos posibilidad a realizar 4 descripciones del
+                   producto, si no hay descripciones, ponemos 0)
+-Estado           (nos permite saber si el producto está en oferta o no)
+-Código           (A cada producto le asociamos un código, el cuál nos permitirá acceder a toda la información del    
+                   producto y de esta forma podamos imprimir su nombre en pantalla, saber su precio, unidades   
+                   disponibles,etc)  
+Ejemplo: C;Condensador ceramico;Capacidad: 1.5 nF;Voltaje:100 V;0;0;oferta;C1
+
+
+El fichero lista_productos1 almacena la siguiente información de los productos:
+
+“(precio);(unidades)”
+
+-precio          (es el precio de cada producto)
+-Unidades        (las disponibles)
+Ejemplo: 1.230000;17
+ 
+Nota : Los datos de los productos los guardamos en distintos ficheros y no en uno solo ya que a la hora de leer el fichero con fscanf c++ no nos permitía leer cadena de caracteres y números a la vez, con lo cual ante este problema tuvimos que separar la información en dos ficheros distintos.
+
+El fichero lista_de_tipos almacena :
+
+“(letra);(tipo);(número deproductos de cada tipo)”
+
+-Una letra          (correspondiente al tipo de producto C de Condensadores, P de Pilas. Esta letra nos permite hacer 
+                    dentro del catálogo un filtro de categorías, para que así el usuario pueda ver solo los productos de 
+                    un determinado tipo)
+
+-El tipo de clasificación           (Condensadores, Pilas, Baterías,etc)
+-Número de productos de cada tipo   (Este número nos permite saber cuantos productos de cada tipo tenemos y así 
+                                     saber cuantas veces tenemos que imprimir en pantalla)
+Ejemplo: C;Condensadores;3
+
+El fichero lista_provisional1 almacena :
+
+“(nick);(número de productos);(fecha);(código);(unidades)”
+
+-Nick del usuario      (nos permite identificar que lista le pertenece a cada usuario)
+-Número de productos de la lista
+-Fecha                 (en la que se hizo la lista)
+-Código del producto   (Si tenemos el código del producto podemos acceder a toda la información del producto)
+-Unidades del producto (cuántas unidades el usuario desea comprar)
+Ejemplo: magui;2;20/5/2018;C2;12
+
+El fichero numero_tarjeta almacena :
+
+“(nick);(número de tarjeta);(Pin)”
+
+-Nick del usuario     (el Nick sirve para saberde quien es el número de tarjeta y el pin)
+-Número de tarjeta
+-Pin 
+Ejemplo: magui;56748398;8862
+
+El fichero historial_compras almacena :
+
+“(nick);(número de compra);(número de productos);(fecha);(código);(unidades)”
+-Nick del usuario (para saber de quién es la compra)
+-Número de compra
+-Número de productos de la lista
+-Fecha (en la que se hizo la lista)
+-Código del producto (si tenemos el código podemos acceder a toda la información del producto)
+-Unidades del producto(número de unidades que se compró)
+Ejemplo: magui;2;3;17/5/2019;P1;45
+
+Notas:
+- El número de compra es un dato que nos permita diferenciar entre dos compras hechas un mismo día. Esto permite que si por ejemplo el usuario desea ver el historial por fechas, dos compras realizadas el mismo día no se impriman como una sola compra
+- El dato número de productos nos permite imprimir secuencialmente con un bucle for los productos de una misma compra.
+- El dato de fecha nos permite darle al usuario la opción de ver las compras que hizo según una fecha que introduzca en el teclado
+
+IMPORTANTE !!!
+Que para guardar una nueva lista provisional de productos debe anular la lista anterior(si es que tiene una ya guardada)dirigiéndose a Historial\Ver lista provisional de compras
+ En Historial solo puede elegir la opción Ver lista provisional de compras si ya ha almacenado anteriormente una lista provisional
+
+Nota : En todo los ficheros la información está separada por ; o saltos de línea
+
+
 
 
 
