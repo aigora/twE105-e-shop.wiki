@@ -371,7 +371,7 @@ Guardar Lista provisional  (Para guardar la información de tu lista de producto
                                                Inicies sesión)
 Volver a Menú Principal…
 
-                                              HISTORIAL DEL USUARIO
+                                   HISTORIAL DEL USUARIO
 
 - Opción de ver el historial completo
 
