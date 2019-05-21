@@ -120,4 +120,4 @@ fprintf(pf,"%s;%s;%s;%s\n"
 ```
 Con esto abríamos terminado la creación de la nueva cuenta.
 
--Inicio de sesión
+- Inicio de sesión
