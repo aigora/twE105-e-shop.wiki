@@ -479,12 +479,19 @@ Ejemplo: magui;56748398;8862
 - El fichero historial_compras almacena :
 
 “(nick);(número de compra);(número de productos);(fecha);(código);(unidades)”
+
 -Nick del usuario (para saber de quién es la compra)
+
 -Número de compra
+
 -Número de productos de la lista
+
 -Fecha (en la que se hizo la lista)
+
 -Código del producto (si tenemos el código podemos acceder a toda la información del producto)
+
 -Unidades del producto(número de unidades que se compró)
+
 Ejemplo: magui;2;3;17/5/2019;P1;45
 
 Notas:
