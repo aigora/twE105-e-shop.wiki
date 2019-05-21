@@ -418,7 +418,7 @@ Imprimimos la información contenida en el vector de estructuras lista[100] y en
                                      FICHEROS
 - Explicación más detallada de algunos de los ficheros
 
-- lista_productos almacena la siguiente información de los productos:
+- lista_productos.txt almacena la siguiente información de los productos:
 
  “(tipo);(nombre);(descripciones);(estado);(código) \n ”
 
@@ -438,7 +438,7 @@ Imprimimos la información contenida en el vector de estructuras lista[100] y en
 Ejemplo: C;Condensador ceramico;Capacidad: 1.5 nF;Voltaje:100 V;0;0;oferta;C1
 
 
--  lista_productos1 almacena la siguiente información de los productos:
+-  lista_productos1.txt almacena la siguiente información de los productos:
 
 “(precio);(unidades)”
 
@@ -450,7 +450,11 @@ Ejemplo: 1.230000;17
  
 Nota : Los datos de los productos los guardamos en distintos ficheros y no en uno solo ya que a la hora de leer el fichero con fscanf c++ no nos permitía leer cadena de caracteres y números a la vez, con lo cual ante este problema tuvimos que separar la información en dos ficheros distintos.
 
--  lista_de_tipos almacena :
+- lista_provisional.txt almacena:
+
+- el nick del usuario( preferimos imprimir el nick de los usuarios en un fichero para que la función mostrar_carrito pudiese acceder esta información y pueda enviársela a la función opciones_carrito para que pueda imprimir la lista en el fichero lista_provisional con el nick del usuario. de no haber utilizado este fichero, hubiésemos tenido que pasar al menos 12 veces como argumento de entrada a la cadena de caracteres con el nick del usuario(por todas las funciones del catalogo,así como sus funciones auxiliares( `void evalua `) y comprando), lo cual nos resultaba innecesario)
+
+-  lista_de_tipos.txt almacena :
 
 “(letra);(tipo);(número deproductos de cada tipo)”
 
@@ -465,7 +469,7 @@ Nota : Los datos de los productos los guardamos en distintos ficheros y no en un
 
 Ejemplo: C;Condensadores;3
 
--  lista_provisional1 almacena :
+-  lista_provisional1.txt almacena :
 
 “(nick);(número de productos);(fecha);(código);(unidades)”
 
@@ -481,7 +485,7 @@ Ejemplo: C;Condensadores;3
 
 Ejemplo: magui;2;20/5/2018;C2;12
 
--  numero_tarjeta almacena :
+-  numero_tarjeta.txt almacena :
 
 “(nick);(número de tarjeta);(Pin)”
 
@@ -493,7 +497,7 @@ Ejemplo: magui;2;20/5/2018;C2;12
 
 Ejemplo: magui;56748398;8862
 
--  historial_compras almacena :
+-  historial_compras.txt almacena :
 
 “(nick);(número de compra);(número de productos);(fecha);(código);(unidades)”
 
