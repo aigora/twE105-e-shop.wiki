@@ -1,3 +1,5 @@
+![](https://github.com/aigora/twE105-e-shop/blob/master/logo_e-shop.PNG)
+
 ## Objetivos el trabajo
 
 - Permitir al usuario registrarse con nombres, apellidos, un nickname y una password para comprar productos.
