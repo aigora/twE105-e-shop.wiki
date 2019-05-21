@@ -248,6 +248,11 @@ fclose(tf); // Cerramos fichero
 }
 
 ```
+-Opción catálogo completo
+
+` void catalogo_completo(int flag) `
+Esta función muestra todos los productos del catalogo,le pasamos como argumento de entrada un flag o bandera que nos indica que el usuario ha iniciado sesión y le podemos dar la opción de realizar una compra. Dentro de la función hacemos un llamado a la función leer_catalogo para poder acceder a la información de los productos. Mediante un bucle for imprimimos todos los productos del catalogo.
+
 - Filtro de precios
 
 ` void filtro_precio(int flag); `
@@ -305,6 +310,17 @@ printf("Para realizar compras debe iniciar sesion\n");
 }
 
 ```
+-Opción ofertas
+
+`void categorias(int flag) `
+Esta función muestra las distintas categoría en la que hemos clasificado los productos, le pide al usuario que introduzca la letra del tipo de productos que desea ver y a continuación pasamos a llamar a la función `void evalua(int flag,int j) ` para que nos muestre la lista de productos de la categoría que el usuario desea ver.A continuación el argumento de entrada flag o bandera nos indica si el usuario ha iniciado sesión para poder recién dar la opción de realizar una compra.
+
+-Opción catégorías
+
+`void categorias(int flag) `
+Esta función muestra las distintas categoría en la que hemos clasificado los productos, le pide al usuario que introduzca la letra del tipo de productos que desea ver y a continuación pasamos a llamar a la función `void evalua(int flag,int j) ` para que nos muestre la lista de productos de la categoría que el usuario desea ver.A continuación el argumento de entrada flag o bandera nos indica si el usuario ha iniciado sesión para poder recién dar la opción de realizar una compra.
+
+
 - Comprando
 
 `void comprando();`
@@ -312,5 +328,32 @@ printf("Para realizar compras debe iniciar sesion\n");
 La función comprando cumple con la finalidad de realizar las compras si el usuario así lo desea. La función te pide si deseas comprar o salir, y si eliges la primera, te pide que introduzcas el código del objeto deseado. En caso de que el código coincida con el de algún objeto, te pide las unidades a comprar, notificando si no hay suficientes en stock, y ofreciendo comprar el máximo posible. En caso de que se decida comprar, o que simplemente, haya suficientes unidades, se reescribirá el fichero lista_de_productos_1, para dejar todo igual menos el numero de unidades del objeto comprado. Una vez hecho esto, se vuelve con un bucle a la opción inicial de comprar, esta vez algo más o salir. Esta función es importantísima ya que es la que define a una tienda, la compra, por lo que nuestro programa requería de ella sí o sí.
 
 El código de la función es muy largo, por lo que se recomienda leer el código dentro de contexto en el programa y apoyarse en los comentarios para su comprensión,
+
+-Mostrar carrito
+
+`void mostrar_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i) ` 
+para que imprima los productos del su carrito. Esta función recibe como argumentos de entrada un vector de estructuras llamado CODIGOS que contiene los códigos de los productos de la lista y un vector llamado unidades que contiene las unidades de los productos. Para poder imprimir los productos del carrito nos valemos del siguiente trozo de código
+               ```
+              do
+               {
+	    m=strcmp(productos[g].codigo,CODIGOS[j].CODIGOCOMPRA);
+	    g++;
+	  }while(m!=0);
+             printf("%i.%s\t\t\t\t\t",k+1,productos[g].nombre); 
+             printf("%i\t\t\t\t\t",unidades[j]);
+             printf("%f\n",productos[g].precio*unidades[j]);
+              ```
+Este trozo compara los código del carrito almacenada en el vector CÓDIGOS con los códigos de toda la lista de productos del catálogo(almacenada en productos[g].codigo). En el momento en el que haya una coincidencia salimos del bucle y acontinuación imprimimos el nombre del producto, las unidades, y el precio 
+Esta función llama a su vez a:
+la función `void opciones_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i,char nick_usuario[],int dimension3)`  que imprime en pantalla y ejecuta las opciones de 
+Modificar la compra:
+Cambiar unidades (Permite modificar el número de unidades de los productos de tu carrito)
+Quitar productos  (Permite quitar productos de tu carrito,uno por uno)
+Anular la compra  (Anula todos los productos de tu lista)
+Pagar                      (Para pagar tu compra)
+Guardar Lista provisional  (Para guardar la información de tu lista de productos y poder verla otra vez que inicies   
+                                               Inicies sesión)
+Volver a Menú Principal…
+
 
 
