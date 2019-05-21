@@ -521,7 +521,8 @@ Notas:
 - El dato de fecha nos permite darle al usuario la opción de ver las compras que hizo según una fecha que introduzca en el teclado
 
 IMPORTANTE !!!
-Que para guardar una nueva lista provisional de productos debe anular la lista anterior(si es que tiene una ya guardada)dirigiéndose a Historial\Ver lista provisional de compras
+
+Para guardar una nueva lista provisional de productos debe anular la lista anterior(si es que tiene una ya guardada)dirigiéndose a Historial\Ver lista provisional de compras
  En Historial solo puede elegir la opción Ver lista provisional de compras si ya ha almacenado anteriormente una lista provisional
 
 Nota : En todo los ficheros la información está separada por ; o saltos de línea
