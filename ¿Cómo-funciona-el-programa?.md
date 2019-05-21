@@ -423,13 +423,18 @@ Imprimimos la información contenida en el vector de estructuras lista[100] y en
  “(tipo);(nombre);(descripciones);(estado);(código) \n ”
 
 -Tipo             (de producto es una letra representativa del productos.Ejemplo Para Consensadores C)
+
 -Nombre           (específico del producto, Ejm Pila de Litio)
+
 -Descripciones    (del producto dimensiones, capacidad, voltaje,etc.Dmos posibilidad a realizar 4 descripciones del
                    producto, si no hay descripciones, ponemos 0)
+
 -Estado           (nos permite saber si el producto está en oferta o no)
+
 -Código           (A cada producto le asociamos un código, el cuál nos permitirá acceder a toda la información del    
                    producto y de esta forma podamos imprimir su nombre en pantalla, saber su precio, unidades   
                    disponibles,etc)  
+
 Ejemplo: C;Condensador ceramico;Capacidad: 1.5 nF;Voltaje:100 V;0;0;oferta;C1
 
 
@@ -438,7 +443,9 @@ Ejemplo: C;Condensador ceramico;Capacidad: 1.5 nF;Voltaje:100 V;0;0;oferta;C1
 “(precio);(unidades)”
 
 -precio          (es el precio de cada producto)
+
 -Unidades        (las disponibles)
+
 Ejemplo: 1.230000;17
  
 Nota : Los datos de los productos los guardamos en distintos ficheros y no en uno solo ya que a la hora de leer el fichero con fscanf c++ no nos permitía leer cadena de caracteres y números a la vez, con lo cual ante este problema tuvimos que separar la información en dos ficheros distintos.
@@ -452,8 +459,10 @@ Nota : Los datos de los productos los guardamos en distintos ficheros y no en un
                     un determinado tipo)
 
 -El tipo de clasificación           (Condensadores, Pilas, Baterías,etc)
+
 -Número de productos de cada tipo   (Este número nos permite saber cuantos productos de cada tipo tenemos y así 
                                      saber cuantas veces tenemos que imprimir en pantalla)
+
 Ejemplo: C;Condensadores;3
 
 - El fichero lista_provisional1 almacena :
@@ -461,10 +470,15 @@ Ejemplo: C;Condensadores;3
 “(nick);(número de productos);(fecha);(código);(unidades)”
 
 -Nick del usuario      (nos permite identificar que lista le pertenece a cada usuario)
+
 -Número de productos de la lista
+
 -Fecha                 (en la que se hizo la lista)
+
 -Código del producto   (Si tenemos el código del producto podemos acceder a toda la información del producto)
+
 -Unidades del producto (cuántas unidades el usuario desea comprar)
+
 Ejemplo: magui;2;20/5/2018;C2;12
 
 - El fichero numero_tarjeta almacena :
@@ -472,8 +486,11 @@ Ejemplo: magui;2;20/5/2018;C2;12
 “(nick);(número de tarjeta);(Pin)”
 
 -Nick del usuario     (el Nick sirve para saberde quien es el número de tarjeta y el pin)
+
 -Número de tarjeta
+
 -Pin 
+
 Ejemplo: magui;56748398;8862
 
 - El fichero historial_compras almacena :
