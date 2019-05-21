@@ -368,5 +368,53 @@ Guardar Lista provisional  (Para guardar la información de tu lista de producto
                                                Inicies sesión)
 Volver a Menú Principal…
 
+- HISTORIAL
+- Opción de ver el historial completo
+
+`void historial_completo(char nick_usuario[],int dim)`
+
+Esta función muestra todo el historial de compras, tiene como argumento de entrada el nick del usuario para poder imprimir en pantalla solo las compras del usuario. Esta función llama a su vez a la funcion `void leer_historial(historial compras[],int d1,CODE CODIGOS[],int d2,int unidades[],int d3,int *p)` que lee los productos del fichero historial_compras. 
+Mediante esta línea de código `m=strcmp(nick_usuario,compras[i].usuario)`  buscamos los productos que son del usuario. Si ese es el caso utilizando un for(n=0;n<val;n++) imprimiré todos los productos de una misma compra secuencialmente, ya que val es el número de productos que hay en cada una de las compras
+
+
+-Opción de ver el historial por fechas
+
+`void historial_fechas(char nick_usuario[],int dim)`
+
+Esta función da al usuario la opción de ver la compra que hizo según la fecha que el usuario introduzca por el teclado, tiene como argumento de entrada el nick del usuario para poder imprimir en pantalla solo las compras del usuario. Esta función llama a su vez a la funcion `void leer_historial(historial compras[],int d1,CODE CODIGOS[],int d2,int unidades[],int d3,int *p)` que lee los productos del fichero historial_compras.
+Mediante esta línea de código `m=strcmp(nick_usuario,compras[i].usuario)`  buscamos los productos que son del usuario. Si ese es el caso, comparo si dicha compra se realizo en la fecha que el usuario desea ve `strcmp(FECHA,compras[i].fecha)` . Si coinciden imprimo el producto, sino, paso a la siguiente línea del historial
+
+-Opción de guardar una lista provisional de compras, acceder a ella en cualquier momento y modificarla
+
+`void ver_lista_provisional(char nick_usuario[],int dim)`
+
+Esta función muestra la lista provisional que el usuario guardo en la sesión anterior. Abrimos el fichero lista_provisional1 para acceder a la información de todas las listas provisionales de los usuario, almacenamos la información en un vector de estructuras lista[100] y en los vectores CODIGOS1[100] y unidades1[100].
+Mediante esta línea de código `m=strcmp(nick_usuario,lista[n].usuario)`  buscamos los productos que son del usuario. Si ese es el caso, asignamos la información del producto de la lista a nuevos vectores CODIGOS[100] y unidades[100] (luego los pasaremos como argumentos de entrada a la función mostrar_carrrito)
+
+ 	```
+ 	  strcpy(CODIGOS[i].CODIGOCOMPRA,CODIGOS1[n].CODIGOCOMPRA);
+ 	   unidades[i]=unidades1[n];
+              ```
+
+una vez ya leída, la lista deja de ser provisional y toda la información de la lista(del usuario, que acabamos de leer) debe desaparecer del fichero, para dar espacio a otra futura lista provisional del usuario. Para ello desplazamos la información que iba después de está lista i líneas más abajo(siendo i el número de productos de la lista) con el siguiente trozo de código:
+
+```
+  for(j=0;j<=p-n+i;j++)
+    {
+    	strcpy(lista[n+j].usuario,lista[n+i+j].usuario);//A la posiciona n va el producto que estaba en la posición n+i
+    	strcpy(lista[n+j].n_prod,lista[n+i+j].n_prod);
+    	strcpy(lista[n+j].fecha,lista[n+i+j].fecha);
+    	strcpy(CODIGOS1[n+j].CODIGOCOMPRA,CODIGOS1[n+i+j].CODIGOCOMPRA);
+    	unidades1[n+j]=unidades1[n+i+j];
+    }
+```
+
+Imprimimos la información contenida en el vector de estructuras lista[100] y en los vectores CODIGOS1[100] y unidades1[100] en el mismo fichero lista_provisional1. Y así conseguimos que en el fichero ya no aparezca la lista del usuario que acabamos de leer,  porque luego al llamar a la función `void mostrar_carrito(CODE CODIGOS[],int dimension1,int unidades[],int dimension2,int i) el usuario podrá modificar esta lista, anularla o pagarla. Con lo cual esta lista ya deja de ser provisional hasta que el usuario decida que vuelva a serlo, o podría decidir anularla y no habría problema con eso porque la información de esta la lista del usuario ya no está en el fichero lista_provisional, así que si la anulase ya no podría acceder a la información la próxima vez que inicie sesión, y esta información no estará almacenada en ningún fichero.
+
+
+
+
+
+
 
 
