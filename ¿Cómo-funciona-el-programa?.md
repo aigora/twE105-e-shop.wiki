@@ -121,6 +121,44 @@ fprintf(pf,"%s;%s;%s;%s\n"
 Con esto abríamos terminado la creación de la nueva cuenta.
 
 - Inicio de sesión
+```
+void login (char *p,int *q)
+```
+Esta función servirá para que el usuario inicie sesión en una cuenta que ha sido creada previamente. 
+Para ello, en la función main tenemos una cadena de caracteres en la que se almacena el nickname y una variable entera, que funciona como bandera para indicar si el usuario ha iniciado o no sesión. Se definen dos punteros que son el input de la función, uno apunta a la cadena y otro a la variable entera, de forma que al iniciarse la sesión deberá quedar guardado el nickname en la cadena y un 1 en la bandera. 
+Una vez ocurra esto la sesión está iniciada para este usuario y podrá acceder así a las opciones de compra. 
+
+Para iniciar sesión el programa pedirá al usuario que introduzca su nickname y contraseña, almacenándose en dos cadenas de caracteres, una vez hecho esto el programa deberá comprobar si el nickname y la contraseña son correctos, para ello se abrirá el fichero “registro_usuarios.txt” (explicado anteriormente) en modo lectura y se almacenarán los datos en un vector de estructuras. Hecho esto comprobaremos si el usuario y la contraseña correctos con el código siguiente:
+
+```
+while(fscanf(pf,"%[^;];%[^;];%[^;];%[^\n]\n",registrados[n].nombre,registrados[n].apellidos,registrados[n].nickname,registrados[n].password)!=EOF&&flag!=0)
+		{
+			//Comprobamos usuario y contraseña
+			if(strcmp(registrados[n].nickname,nick)==0&&strcmp(registrados[n].password,pass)==0)
+			{
+				flag=0;
+			}
+			n++;
+		}
+		if (flag==0){
+			fclose (pf);
+			printf("\n\tLa sesi%cn ha sido iniciada satisfactoriamente.\n",162);
+			system("pause");
+			system("cls");
+			printf("\n\tBienvenido de nuevo, %s.\n",nick);
+			*q=1;//la bandera que indica que el usuario a iniciado sesión se activa
+			fprintf(pf4,"%s\n",nick);
+		}
+		else
+		{
+		  printf("\n\t Nickname o contrase%ca incorrectos.\n",164);
+		  system("pause");
+		  system("cls");
+		}
+```
+
+Como vemos se hace una comprobación de forma muy similar a la del registro, así mismo, todo el código está contenido en un bucle que se detiene cuando se inicia sesión correctamente.
+
 
 - Funciones de lectura de ficheros
 
